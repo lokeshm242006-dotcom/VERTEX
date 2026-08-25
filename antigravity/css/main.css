@@ -1,0 +1,326 @@
+/* ==========================================================================
+   VIRTEX - Futuristic Virtual Gaming Platform
+   Core Design System & Global Styles
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Futuristic Color Palette */
+  --bg-primary: #050711;
+  --bg-secondary: #0a0d1d;
+  --bg-tertiary: #0f152d;
+  --bg-surface: rgba(15, 21, 45, 0.7);
+  --bg-surface-elevated: rgba(22, 31, 64, 0.85);
+  --bg-glass: rgba(10, 15, 35, 0.65);
+  --bg-glass-heavy: rgba(7, 10, 25, 0.88);
+  
+  /* Primary Accent: Neon Cyan */
+  --neon-cyan: #00f0ff;
+  --neon-cyan-dim: rgba(0, 240, 255, 0.15);
+  --neon-cyan-glow: 0 0 25px rgba(0, 240, 255, 0.6);
+  --neon-cyan-glow-sm: 0 0 10px rgba(0, 240, 255, 0.4);
+  --neon-cyan-glow-lg: 0 0 45px rgba(0, 240, 255, 0.75);
+
+  /* Secondary Accent: Electric Purple */
+  --neon-purple: #9d4edd;
+  --neon-purple-bright: #b5179e;
+  --neon-purple-dim: rgba(157, 78, 221, 0.18);
+  --neon-purple-glow: 0 0 25px rgba(157, 78, 221, 0.6);
+  --neon-purple-glow-lg: 0 0 45px rgba(181, 23, 158, 0.75);
+
+  /* Tertiary Accent: Laser Blue & Hot Pink */
+  --neon-blue: #0077ff;
+  --neon-blue-glow: 0 0 25px rgba(0, 119, 255, 0.6);
+  --neon-pink: #ff007f;
+  --neon-pink-glow: 0 0 25px rgba(255, 0, 127, 0.6);
+  --neon-green: #00ff88;
+  --neon-green-glow: 0 0 25px rgba(0, 255, 136, 0.6);
+  --neon-yellow: #ffcc00;
+  
+  /* Text Colors */
+  --text-primary: #f0f4fc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-highlight: #ffffff;
+  --text-cyan: #00f0ff;
+  --text-purple: #d8b4fe;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(0, 240, 255, 0.2);
+  --border-glass-purple: rgba(157, 78, 221, 0.25);
+  --border-active: #00f0ff;
+  
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #00f0ff 0%, #7928ca 50%, #ff007f 100%);
+  --grad-cyan-blue: linear-gradient(135deg, #00f0ff 0%, #0077ff 100%);
+  --grad-purple-pink: linear-gradient(135deg, #9d4edd 0%, #ff007f 100%);
+  --grad-dark-surface: linear-gradient(180deg, rgba(20, 28, 60, 0.6) 0%, rgba(10, 14, 30, 0.8) 100%);
+  --grad-cyber-card: linear-gradient(135deg, rgba(16, 24, 52, 0.7) 0%, rgba(8, 12, 28, 0.9) 100%);
+  --grad-hero-overlay: radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.12) 0%, rgba(157, 78, 221, 0.08) 40%, rgba(5, 7, 17, 0.95) 90%);
+
+  /* Typography */
+  --font-display: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tech: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --header-height: 80px;
+  --max-width: 1400px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  font-size: 16px;
+  background-color: var(--bg-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background: var(--neon-cyan);
+  color: #000;
+  text-shadow: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+  box-shadow: var(--neon-cyan-glow);
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-highlight);
+  line-height: 1.2;
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+button {
+  font-family: var(--font-display);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  transition: var(--transition-fast);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Utility Containers */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-tech);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--neon-cyan);
+  background: var(--neon-cyan-dim);
+  border: 1px solid var(--border-glass);
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  margin-bottom: 16px;
+  box-shadow: var(--neon-cyan-glow-sm);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 30%, var(--neon-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+}
+
+.section-desc {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+}
+
+/* Cyber Matrix Background Grid */
+.cyber-bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 70%, transparent 100%);
+}
+
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glowing Ambient Orbs in Background */
+.ambient-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.orb-cyan {
+  background: var(--neon-cyan);
+  width: 500px;
+  height: 500px;
+}
+
+.orb-purple {
+  background: var(--neon-purple);
+  width: 600px;
+  height: 600px;
+}
+
+.orb-pink {
+  background: var(--neon-pink);
+  width: 450px;
+  height: 450px;
+}
+
+/* Global Animations */
+@keyframes neonPulse {
+  0%, 100% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.6));
+  }
+  50% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 25px rgba(0, 240, 255, 0.9));
+  }
+}
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(0, 240, 255, 0.3); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
+  50% { border-color: rgba(157, 78, 221, 0.6); box-shadow: 0 0 25px rgba(157, 78, 221, 0.4); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Reveal on Scroll Animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}

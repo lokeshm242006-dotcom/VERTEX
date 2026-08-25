@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIRTEX - Next-Generation Virtual Gaming Platform</title>
+  <meta name="description" content="Enter the virtual world with VIRTEX. Ultra-low latency competitive cloud gaming, real-time esports tournaments, and holographic metaverse lobbies.">
+  <meta name="keywords" content="gaming, esports, cloud gaming, virtual world, tournaments, virtex, cyber games">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f0ff'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="ambient-glow-orb orb-cyan" style="top: 10%; left: -10%;"></div>
+  <div class="ambient-glow-orb orb-purple" style="top: 40%; right: -10%;"></div>
+  <div class="ambient-glow-orb orb-pink" style="bottom: 10%; left: 20%;"></div>
+
+  <!-- Background Cyber Matrix Grid & Particle Canvas -->
+  <div class="cyber-bg-grid"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- =========================================================================
+       1. STICKY FUTURISTIC NAVIGATION BAR
+       ========================================================================= -->
+  <header class="navbar" id="main-navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo on Left -->
+      <a href="#hero" class="nav-brand" id="nav-brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" stroke="#00f0ff" stroke-width="2.5" fill="rgba(0, 240, 255, 0.15)"/>
+            <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" stroke="#9d4edd" stroke-width="2" fill="rgba(157, 78, 221, 0.2)"/>
+            <circle cx="18" cy="18" r="4" fill="#00f0ff"/>
+          </svg>
+        </div>
+        <span class="brand-name">VIRTEX</span>
+        <span class="brand-tag">v3.4</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="nav-desktop-menu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#games" class="nav-link">Games</a>
+        <a href="#live" class="nav-link">Live</a>
+        <a href="#tournaments" class="nav-link">Tournaments</a>
+        <a href="#leaderboard" class="nav-link">Leaderboard</a>
+        <a href="#community" class="nav-link">Community</a>
+        <a href="#rewards" class="nav-link">Rewards</a>
+        <a href="#store" class="nav-link">Store</a>
+        <a href="#news" class="nav-link">News</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <!-- Nav Actions (Audio Toggle, Search, User, Play Now) -->
+      <div class="nav-actions">
+        <!-- Audio FX Toggle -->
+        <button class="audio-toggle-btn" id="audio-toggle-btn" title="Toggle Cyber Audio FX">
+          <div class="audio-waves">
+            <div class="audio-bar"></div>
+            <div class="audio-bar"></div>
+            <div class="audio-bar"></div>
+          </div>
+          <span class="audio-label">SOUND: OFF</span>
+        </button>
+
+        <!-- Command Palette Search Trigger -->
+        <button class="btn-icon" id="palette-trigger-btn" title="Quick Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <!-- User Quick Status Pill -->
+        <div class="nav-user-pill" id="nav-user-pill" onclick="window.VIRTEX_APP.openProfileModal()" title="View Gamer Profile">
+          <div class="nav-avatar-mini">
+            <div style="font-size:1.1rem; text-align:center; line-height:28px;">👻</div>
+          </div>
+          <div class="nav-user-details">
+            <span class="nav-username">CYBER_GHOST</span>
+            <span class="nav-credits user-credits-val">🪙 4,850 $VTX</span>
+          </div>
+        </div>
+
+        <!-- Glowing Play Now Button -->
+        <button class="btn btn-glow-play btn-sm" id="nav-play-btn" onclick="window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">
+          ⚡ PLAY NOW
+        </button>
+
+        <!-- Login / Connect Button -->
+        <button class="btn btn-outline btn-sm" id="nav-login-btn" onclick="window.VIRTEX_APP.openLoginModal()">
+          LOGIN
+        </button>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="mobile-toggle-btn" id="mobile-toggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div>
+      <div class="mobile-drawer-header">
+        <span class="brand-name" style="font-size:1.4rem;">VIRTEX</span>
+        <button class="modal-close-btn" id="mobile-drawer-close">✕</button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#live">Live Broadcasts</a></li>
+        <li><a href="#tournaments">Tournaments</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#rewards">Rewards</a></li>
+        <li><a href="#store">Marketplace</a></li>
+        <li><a href="#news">News & Updates</a></li>
+        <li><a href="#about">About Platform</a></li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <button class="btn btn-glow-play" onclick="window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">⚡ PLAY NOW</button>
+      <button class="btn btn-outline" onclick="window.VIRTEX_APP.openLoginModal()">LOGIN / REGISTER</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- =======================================================================
+         2. FUTURISTIC HERO SECTION
+         ======================================================================= -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <!-- Status Pill -->
+          <div class="hero-status-badge">
+            <span class="hero-status-pulse"></span>
+            <span class="hero-status-text">⚡ VIRTEX 3.0 NEURAL ENGINE ACTIVE • 1.2M PLAYERS ONLINE</span>
+          </div>
+
+          <!-- Hero Headline & Subtitle -->
+          <h1 class="hero-title">ENTER THE VIRTUAL WORLD</h1>
+          <p class="hero-subtitle">
+            Experience the next evolution of competitive cloud gaming. Zero latency, cross-platform neural lobbies, and real-time high-stakes tournaments in an immersive cyber universe.
+          </p>
+
+          <!-- Hero Action Buttons -->
+          <div class="hero-actions">
+            <button class="btn btn-glow-play btn-lg" id="hero-play-btn" onclick="window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">
+              ⚡ PLAY NOW
+            </button>
+            <a href="#games" class="btn btn-outline btn-lg" id="hero-explore-btn">
+              🌐 EXPLORE GAMES
+            </a>
+          </div>
+
+          <!-- Hero Live Platform Stats Bar -->
+          <div class="hero-stats-row">
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">4.8M+</div>
+              <div class="hero-stat-label">Active Players</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">350+</div>
+              <div class="hero-stat-label">Ultra-HD Games</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">$2.5M+</div>
+              <div class="hero-stat-label">Tournament Prizes</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num" style="color:var(--neon-green);">&lt; 1.2ms</div>
+              <div class="hero-stat-label">Neural Cloud Ping</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mouse Scroll Indicator -->
+      <a href="#games" class="hero-scroll-indicator" aria-label="Scroll to games">
+        <div class="mouse-icon">
+          <div class="mouse-wheel"></div>
+        </div>
+        <span class="scroll-text">SCROLL TO DISCOVER</span>
+      </a>
+    </section>
+
+    <!-- =======================================================================
+         3. FEATURED GAMES & CATEGORIES SECTION
+         ======================================================================= -->
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">🎮 NEURAL GAMING VAULT</div>
+          <h2 class="section-title">FEATURED GAMES</h2>
+          <p class="section-desc">Immerse yourself in AAA next-gen cloud titles. Streamed instantly with ray-traced visuals and instant controller feedback.</p>
+        </div>
+
+        <!-- Filter Controls Bar -->
+        <div class="filter-nav reveal-on-scroll">
+          <button class="filter-btn game-filter-btn active" data-filter="all">ALL TITLES</button>
+          <button class="filter-btn game-filter-btn" data-filter="action">ACTION</button>
+          <button class="filter-btn game-filter-btn" data-filter="adventure">ADVENTURE</button>
+          <button class="filter-btn game-filter-btn" data-filter="racing">RACING</button>
+          <button class="filter-btn game-filter-btn" data-filter="strategy">STRATEGY</button>
+          <button class="filter-btn game-filter-btn" data-filter="multiplayer">MULTIPLAYER</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="games-controls-bar reveal-on-scroll">
+          <div class="game-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="game-search-input" placeholder="Search by game title, genre, or studio..." />
+          </div>
+          <div style="font-family:var(--font-tech); font-size:0.95rem; color:var(--text-muted);">
+            ⚡ SHOWING TOP TRENDING & POPULAR TITLES
+          </div>
+        </div>
+
+        <!-- Games Grid (Populated dynamically via JS) -->
+        <div class="games-grid" id="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. LIVE GAMING & ESPORTS BROADCASTS SECTION
+         ======================================================================= -->
+    <section class="section" id="live" style="background:rgba(7, 11, 28, 0.5);">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">🔴 ESPORTS ARENA LIVE</div>
+          <h2 class="section-title">LIVE GAMING BROADCASTS</h2>
+          <p class="section-desc">Watch elite pro cyber-athletes compete in high-stakes championships with interactive real-time telemetry.</p>
+        </div>
+
+        <div class="live-stream-layout reveal-on-scroll">
+          <!-- Main Live Video Screen -->
+          <div class="main-live-stage">
+            <div class="live-screen-viewport">
+              <canvas id="live-canvas-visualizer"></canvas>
+              <div class="live-overlay-dock">
+                <span class="badge badge-live">
+                  <span class="pulse-dot"></span> LIVE BROADCAST
+                </span>
+                <span class="badge" style="background:rgba(0,0,0,0.7); color:#fff; border:1px solid var(--border-subtle);" id="live-viewer-count">
+                  24,890 Watching
+                </span>
+              </div>
+            </div>
+
+            <div class="live-stream-info">
+              <div class="live-stream-header-row">
+                <div class="live-streamer-info">
+                  <div class="live-streamer-avatar" style="background:var(--neon-cyan-dim); display:flex; align-items:center; justify-content:center; font-size:1.5rem;">👑</div>
+                  <div>
+                    <h3 class="live-streamer-name">Grand Finals: CyberStrike 2099 World Championship</h3>
+                    <p class="live-stream-subtitle">KRONOS_PRIME vs VALKYRIE_99 • Match Point Round 14</p>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">
+                  ⚡ JOIN SPECTATOR LOBBY
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Chat Stream -->
+          <div class="live-chat-panel">
+            <div class="chat-panel-header">
+              <span>💬 NEURAL LIVE CHAT</span>
+              <span class="badge badge-rare">CONNECTED</span>
+            </div>
+            <div class="chat-messages-scroll" id="live-chat-messages">
+              <div class="chat-msg-row"><span class="chat-user-badge mod">[SYS]</span> <span class="chat-text">Welcome to the Grand Finals live feed. Keep transmissions clean.</span></div>
+            </div>
+            <div class="chat-input-bar">
+              <input type="text" id="live-chat-input" placeholder="Transmit a message..." />
+              <button class="btn btn-primary btn-sm" id="live-chat-send">SEND</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. TOURNAMENTS & CHAMPIONSHIPS SECTION
+         ======================================================================= -->
+    <section class="section" id="tournaments">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">🏆 COMPETITIVE ARENA</div>
+          <h2 class="section-title">UPCOMING TOURNAMENTS</h2>
+          <p class="section-desc">Prove your prowess on the global stage. Compete for massive cash prize pools and legendary commemorative badges.</p>
+        </div>
+
+        <!-- Tournaments Grid (Populated via JS with ticking timers) -->
+        <div class="tournaments-grid" id="tournaments-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. GLOBAL LEADERBOARD & HALL OF FAME
+         ======================================================================= -->
+    <section class="section" id="leaderboard" style="background:rgba(5, 8, 20, 0.7);">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">👑 HALL OF TITANS</div>
+          <h2 class="section-title">GLOBAL LEADERBOARD</h2>
+          <p class="section-desc">The highest ranked cyber-combatants in the universe. Ascend the rankings to claim your spot on the podium.</p>
+        </div>
+
+        <!-- Timeframe Switcher Tabs -->
+        <div class="filter-nav reveal-on-scroll">
+          <button class="filter-btn leaderboard-tab-btn active" data-tab="weekly">WEEKLY RANKINGS</button>
+          <button class="filter-btn leaderboard-tab-btn" data-tab="monthly">MONTHLY RANKINGS</button>
+          <button class="filter-btn leaderboard-tab-btn" data-tab="allTime">ALL-TIME LEGENDS</button>
+        </div>
+
+        <!-- Top 3 Podium Cards -->
+        <div class="podium-container reveal-on-scroll" id="leaderboard-podium"></div>
+
+        <!-- Leaderboard Table (#4+) -->
+        <div class="leaderboard-table-card reveal-on-scroll">
+          <div style="overflow-x:auto;">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Gamer Tag</th>
+                  <th>Tier Level</th>
+                  <th>Score</th>
+                  <th>Total Wins</th>
+                  <th>Win Rate</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. PLATFORM STATISTICS SECTION
+         ======================================================================= -->
+    <section class="section" id="stats-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">📊 NEURAL TELEMETRY</div>
+          <h2 class="section-title">PLATFORM METRICS</h2>
+          <p class="section-desc">Real-time statistics powering the world's most advanced cloud gaming ecosystem.</p>
+        </div>
+
+        <div class="stats-showcase-grid reveal-on-scroll">
+          <div class="stat-metric-card">
+            <div class="stat-metric-icon">👥</div>
+            <div class="stat-metric-val stat-counter-val" data-target="4.8" data-suffix="M+" data-decimals="1">0</div>
+            <div class="stat-metric-title">Registered Players</div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-metric-icon">⚡</div>
+            <div class="stat-metric-val stat-counter-val" data-target="1.24" data-suffix="M" data-decimals="2">0</div>
+            <div class="stat-metric-title">Daily Active Gamers</div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-metric-icon">🎮</div>
+            <div class="stat-metric-val stat-counter-val" data-target="350" data-suffix="+" data-decimals="0">0</div>
+            <div class="stat-metric-title">Cloud Ultra Titles</div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-metric-icon">⚔️</div>
+            <div class="stat-metric-val stat-counter-val" data-target="85.4" data-suffix="M+" data-decimals="1">0</div>
+            <div class="stat-metric-title">Completed Matches</div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-metric-icon">🏆</div>
+            <div class="stat-metric-val stat-counter-val" data-target="12400" data-suffix="+" data-decimals="0">0</div>
+            <div class="stat-metric-title">Tournaments Hosted</div>
+          </div>
+
+          <div class="stat-metric-card">
+            <div class="stat-metric-icon">🛡️</div>
+            <div class="stat-metric-val stat-counter-val" data-target="99.99" data-suffix="%" data-decimals="2">0</div>
+            <div class="stat-metric-title">Neural Cloud Uptime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. COMMUNITY & SOCIAL HUB
+         ======================================================================= -->
+    <section class="section" id="community" style="background:rgba(8, 12, 30, 0.4);">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">💬 GUILD & COMMUNITY HUB</div>
+          <h2 class="section-title">COMMUNITY TRANSMISSIONS</h2>
+          <p class="section-desc">Connect with millions of players, share clutch game highlights, and recruit squad members.</p>
+        </div>
+
+        <div class="community-layout reveal-on-scroll">
+          <!-- Community Discussion Feed -->
+          <div class="community-feed" id="community-feed-posts"></div>
+
+          <!-- Online Friends Sidebar Widget -->
+          <div class="friends-widget">
+            <div class="friends-widget-title">
+              <span>ONLINE SQUAD (4)</span>
+              <span class="badge badge-rare">PARTY OPEN</span>
+            </div>
+
+            <div class="friend-item-row">
+              <div class="friend-meta">
+                <div class="friend-avatar-wrap">
+                  <div style="font-size:1.3rem;">🗡️</div>
+                  <span class="friend-status-dot status-ingame"></span>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-display); font-size:0.9rem; font-weight:700; color:#fff;">NEO_PHANTOM</div>
+                  <div style="font-size:0.75rem; color:var(--neon-purple);">Playing CyberStrike</div>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="window.VIRTEX_APP.showToast('Invite Sent!', 'Invited NEO_PHANTOM to party.', 'purple')">INVITE</button>
+            </div>
+
+            <div class="friend-item-row">
+              <div class="friend-meta">
+                <div class="friend-avatar-wrap">
+                  <div style="font-size:1.3rem;">⚡</div>
+                  <span class="friend-status-dot status-online"></span>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-display); font-size:0.9rem; font-weight:700; color:#fff;">VALKYRIE_99</div>
+                  <div style="font-size:0.75rem; color:var(--neon-green);">In Lobby (Online)</div>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="window.VIRTEX_APP.showToast('Invite Sent!', 'Invited VALKYRIE_99 to party.', 'purple')">INVITE</button>
+            </div>
+
+            <div class="friend-item-row">
+              <div class="friend-meta">
+                <div class="friend-avatar-wrap">
+                  <div style="font-size:1.3rem;">🏎️</div>
+                  <span class="friend-status-dot status-ingame"></span>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-display); font-size:0.9rem; font-weight:700; color:#fff;">HYPER_SONIC</div>
+                  <div style="font-size:0.75rem; color:var(--neon-purple);">In Match: Lap 3</div>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:0.75rem;" onclick="window.VIRTEX_APP.showToast('Invite Sent!', 'Invited HYPER_SONIC to party.', 'purple')">SPECTATE</button>
+            </div>
+
+            <div style="margin-top:24px;">
+              <button class="btn btn-primary" style="width:100%;" onclick="window.VIRTEX_APP.showToast('Discord Synced!', 'Connected to official VIRTEX Discord guild.', 'success')">
+                👾 JOIN VIRTEX DISCORD
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. PLAYER PROFILE DASHBOARD
+         ======================================================================= -->
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">👤 NEURAL PILOT DASHBOARD</div>
+          <h2 class="section-title">PLAYER PROFILE</h2>
+          <p class="section-desc">Track your combat statistics, level progression, unlockable trophies, and recent match victories.</p>
+        </div>
+
+        <div class="profile-dashboard-card reveal-on-scroll">
+          <!-- Top Banner -->
+          <div class="profile-top-banner">
+            <div class="profile-big-avatar-wrap">
+              <div class="profile-big-avatar" style="background:var(--neon-cyan-dim); display:flex; align-items:center; justify-content:center; font-size:3.5rem;">
+                👻
+              </div>
+              <div class="profile-level-badge">LVL 84</div>
+            </div>
+
+            <div class="profile-identity">
+              <div class="profile-gamertag">
+                <span>CYBER_GHOST_99</span>
+                <span class="badge badge-mythic">[NEXUS-PRIME]</span>
+              </div>
+              <div class="profile-title-tag">⚡ Level 84 Cyber Lord • Global Rank #14</div>
+
+              <!-- XP Progress Bar -->
+              <div style="margin-top:16px; max-width:550px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+                  <span style="color:var(--text-muted);">XP PROGRESSION</span>
+                  <span style="color:var(--neon-cyan); font-weight:700;" id="profile-xp-text">84,250 / 100,000 XP (84%)</span>
+                </div>
+                <div class="xp-bar-container">
+                  <div class="xp-bar-fill" id="profile-xp-fill" style="width:84%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <button class="btn btn-outline" onclick="window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">
+                ⚡ QUICK MATCH
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Main Stats -->
+          <div class="profile-stats-quad">
+            <div class="profile-quad-item">
+              <div class="profile-quad-val">1,420</div>
+              <div class="profile-quad-label">Matches Played</div>
+            </div>
+            <div class="profile-quad-item">
+              <div class="profile-quad-val" style="color:var(--neon-cyan);">1,114</div>
+              <div class="profile-quad-label">Total Wins</div>
+            </div>
+            <div class="profile-quad-item">
+              <div class="profile-quad-val" style="color:var(--neon-green);">78.4%</div>
+              <div class="profile-quad-label">Win Percentage</div>
+            </div>
+            <div class="profile-quad-item">
+              <div class="profile-quad-val" style="color:#ffd700;">#14</div>
+              <div class="profile-quad-label">Global Standing</div>
+            </div>
+          </div>
+
+          <!-- Achievements Badges -->
+          <div>
+            <h4 style="font-size:1.1rem; color:#fff; margin-bottom:12px;">🏆 COLLECTIBLE COMBAT TROPHIES</h4>
+            <div class="achievements-row">
+              <div class="achievement-pill">
+                <div class="achievement-icon">⚡</div>
+                <div>
+                  <div class="achievement-title">First Blood</div>
+                  <div class="achievement-desc">Eliminated enemy in <10s</div>
+                </div>
+              </div>
+              <div class="achievement-pill">
+                <div class="achievement-icon">🌌</div>
+                <div>
+                  <div class="achievement-title">Void Walker</div>
+                  <div class="achievement-desc">Explored 50 rifts</div>
+                </div>
+              </div>
+              <div class="achievement-pill">
+                <div class="achievement-icon">👑</div>
+                <div>
+                  <div class="achievement-title">100x Champ</div>
+                  <div class="achievement-desc">100 Tournament wins</div>
+                </div>
+              </div>
+              <div class="achievement-pill">
+                <div class="achievement-icon">💎</div>
+                <div>
+                  <div class="achievement-title">Neural Pioneer</div>
+                  <div class="achievement-desc">VIRTEX 3.0 Veteran</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         10. REWARDS & LOOT VAULT SECTION
+         ======================================================================= -->
+    <section class="section" id="rewards" style="background:rgba(6, 9, 24, 0.6);">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">🎁 DAILY LOOT VAULT</div>
+          <h2 class="section-title">LOGIN STREAK REWARDS</h2>
+          <p class="section-desc">Log in consecutively each day to claim escalating $VTX credits, cyber loot boxes, and mythic weapon skins.</p>
+        </div>
+
+        <!-- 7-Day Matrix (Populated via JS) -->
+        <div class="rewards-streak-grid reveal-on-scroll" id="rewards-streak-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         11. FUTURISTIC STORE & MARKETPLACE
+         ======================================================================= -->
+    <section class="section" id="store">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">🪙 CYBER MARKETPLACE</div>
+          <h2 class="section-title">VIRTUAL ITEM STORE</h2>
+          <p class="section-desc">Acquire rare cybernetic weapon skins, animated hologram pets, titanium exo-suits, and battle passes.</p>
+        </div>
+
+        <!-- Store Grid (Populated via JS) -->
+        <div class="store-grid" id="store-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         12. NEWS & PATCH NOTES SECTION
+         ======================================================================= -->
+    <section class="section" id="news" style="background:rgba(5, 8, 22, 0.7);">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">📰 NEURAL DISPATCHES</div>
+          <h2 class="section-title">NEWS & UPDATES</h2>
+          <p class="section-desc">Stay informed on platform upgrades, tournament schedules, esports highlights, and upcoming game launches.</p>
+        </div>
+
+        <div class="news-grid reveal-on-scroll">
+          <div class="news-card cyber-card">
+            <div class="news-thumb-wrap" style="background:linear-gradient(135deg, #00f0ff, #7928ca); display:flex; align-items:center; justify-content:center;">
+              <div style="font-size:4rem; filter:drop-shadow(0 0 20px rgba(0, 240, 255, 0.6));">⚡</div>
+            </div>
+            <div class="news-body">
+              <div class="news-date">August 24, 2026 • 3 MIN READ</div>
+              <h3 class="news-title">VIRTEX 3.4 Neural Architecture Deployed Globally</h3>
+              <p class="news-excerpt">Our quantum server network now delivers sub-2ms ping across all continental clusters with seamless ray-traced cloud streaming.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:auto;" onclick="window.VIRTEX_APP.showToast('Patch Notes Opened', 'VIRTEX 3.4 full release changelog is live.', 'success')">
+                READ TRANSMISSION →
+              </button>
+            </div>
+          </div>
+
+          <div class="news-card cyber-card">
+            <div class="news-thumb-wrap" style="background:linear-gradient(135deg, #9d4edd, #ff007f); display:flex; align-items:center; justify-content:center;">
+              <div style="font-size:4rem; filter:drop-shadow(0 0 20px rgba(255, 0, 127, 0.6));">🏆</div>
+            </div>
+            <div class="news-body">
+              <div class="news-date">August 22, 2026 • 4 MIN READ</div>
+              <h3 class="news-title">$250,000 Apex Cyber Clash 2026 Registration Open</h3>
+              <p class="news-excerpt">Over 1,000 teams will battle across 3 intense weekends in the biggest tactical shooter tournament in virtual gaming history.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:auto;" onclick="window.tournamentsManager.openRegisterModal('apex-cyber-clash')">
+                VIEW BRACKET →
+              </button>
+            </div>
+          </div>
+
+          <div class="news-card cyber-card">
+            <div class="news-thumb-wrap" style="background:linear-gradient(135deg, #0077ff, #00ff88); display:flex; align-items:center; justify-content:center;">
+              <div style="font-size:4rem; filter:drop-shadow(0 0 20px rgba(0, 255, 136, 0.6));">🪐</div>
+            </div>
+            <div class="news-body">
+              <div class="news-date">August 20, 2026 • 5 MIN READ</div>
+              <h3 class="news-title">New Game Release: Void Nexus Infinite Expansion</h3>
+              <p class="news-excerpt">Explore 14 new solar systems and battle colossal space leviathans in the upcoming Void Nexus Infinite universe update.</p>
+              <button class="btn btn-outline btn-sm" style="margin-top:auto;" onclick="window.VIRTEX_APP.openGameDetails('void-nexus')">
+                DISCOVER EXPANSION →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         13. ABOUT VIRTEX PLATFORM ARCHITECTURE
+         ======================================================================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-tag">🌐 ABOUT VIRTEX PLATFORM</div>
+          <h2 class="section-title">THE FUTURE OF GAMING</h2>
+          <p class="section-desc">VIRTEX is engineered from the ground up to eliminate hardware limitations and connect players in a seamless virtual multiverse.</p>
+        </div>
+
+        <div class="about-features-grid reveal-on-scroll">
+          <div class="about-feature-card cyber-card">
+            <div class="about-feature-icon">⚡</div>
+            <h3 class="about-feature-title">Quantum Neural Engine</h3>
+            <p style="font-size:0.95rem; color:var(--text-secondary); line-height:1.6;">Ultra-low latency cloud streaming powered by quantum edge nodes delivering true &lt;2ms input response.</p>
+          </div>
+
+          <div class="about-feature-card cyber-card">
+            <div class="about-feature-icon">🕶️</div>
+            <h3 class="about-feature-title">Cross-Reality (VR/AR/Desktop)</h3>
+            <p style="font-size:0.95rem; color:var(--text-secondary); line-height:1.6;">Play seamlessly across all form factors: Desktop, VR Headsets, Tablets, and Mobile with unified persistent progression.</p>
+          </div>
+
+          <div class="about-feature-card cyber-card">
+            <div class="about-feature-icon">🛡️</div>
+            <h3 class="about-feature-title">Sentinel Anti-Cheat Matrix</h3>
+            <p style="font-size:0.95rem; color:var(--text-secondary); line-height:1.6;">Kernel-level AI neural monitoring guarantees 100% fair play, zero bot intrusions, and transparent competition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         14. CALL TO ACTION (CTA) SECTION
+         ======================================================================= -->
+    <section class="section" style="padding-bottom:120px;">
+      <div class="container">
+        <div class="cta-banner-box reveal-on-scroll">
+          <h2 class="cta-banner-title">READY TO ENTER VIRTEX?</h2>
+          <p class="cta-banner-desc">
+            Join millions of players across the galaxy. Gear up, ascend the leaderboards, and claim your glory in the next-generation virtual gaming platform.
+          </p>
+          <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+            <button class="btn btn-glow-play btn-lg" onclick="window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">
+              ⚡ LAUNCH VIRTEX NOW
+            </button>
+            <button class="btn btn-outline btn-lg" onclick="window.VIRTEX_APP.openLoginModal()">
+              CREATE FREE ACCOUNT
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       15. MODERN FUTURISTIC FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <div class="nav-brand">
+            <span class="brand-name">VIRTEX</span>
+          </div>
+          <p>The premier next-generation virtual gaming platform. Play AAA titles, compete in global championships, and connect in the metaverse.</p>
+          <div class="footer-social-links">
+            <a href="https://discord.com" target="_blank" rel="noopener" class="social-icon-btn" title="Discord">👾</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-icon-btn" title="YouTube">📺</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn" title="Instagram">📸</a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="social-icon-btn" title="X (Twitter)">✖️</a>
+            <a href="https://twitch.tv" target="_blank" rel="noopener" class="social-icon-btn" title="Twitch">🟣</a>
+          </div>
+        </div>
+
+        <!-- Links Col 1: Platform -->
+        <div>
+          <h4 class="footer-col-title">Platform</h4>
+          <ul class="footer-links-list">
+            <li><a href="#games">Featured Games</a></li>
+            <li><a href="#live">Live Broadcasts</a></li>
+            <li><a href="#rewards">Daily Rewards</a></li>
+            <li><a href="#store">Virtual Store</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Col 2: Compete -->
+        <div>
+          <h4 class="footer-col-title">Compete</h4>
+          <ul class="footer-links-list">
+            <li><a href="#tournaments">Tournaments</a></li>
+            <li><a href="#leaderboard">Global Leaderboard</a></li>
+            <li><a href="#profile">Player Rankings</a></li>
+            <li><a href="#about">Rules & Fair Play</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Col 3: Community -->
+        <div>
+          <h4 class="footer-col-title">Community</h4>
+          <ul class="footer-links-list">
+            <li><a href="#community">Discussion Hub</a></li>
+            <li><a href="#news">News & Updates</a></li>
+            <li><a href="#about">About VIRTEX</a></li>
+            <li><a href="mailto:support@virtex.game">Support Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Col 4: Newsletter -->
+        <div>
+          <h4 class="footer-col-title">Neural Dispatch</h4>
+          <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:12px;">Get exclusive beta drops, tournament alerts, and bonus V-Credits.</p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); window.VIRTEX_APP.showToast('Transmission Received', 'Subscribed to VIRTEX Neural Dispatch!', 'success');">
+            <div class="newsletter-input-box">
+              <input type="email" required placeholder="Enter neural address / email..." />
+              <button class="btn btn-primary btn-sm" type="submit">JOIN</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Bar -->
+      <div class="footer-bottom-bar">
+        <div>
+          © 2026 VIRTEX Interactive Systems Inc. All rights reserved. Built for champions.
+        </div>
+        <div class="system-status-indicator">
+          <span class="pulse-dot" style="width:8px; height:8px; background:var(--neon-green); border-radius:50%;"></span>
+          <span>ALL NEURAL CLUSTERS OPERATIONAL // PING 1.1ms</span>
+        </div>
+        <div style="display:flex; gap:20px;">
+          <a href="#privacy" onclick="event.preventDefault(); window.VIRTEX_APP.showToast('Privacy Policy', 'Data encrypted with 4096-bit neural cipher.', 'purple')">Privacy Policy</a>
+          <a href="#terms" onclick="event.preventDefault(); window.VIRTEX_APP.showToast('Terms of Service', 'Standard Fair Play Charter applies.', 'purple')">Terms of Service</a>
+          <a href="#contact" onclick="event.preventDefault(); window.VIRTEX_APP.showToast('Contact Support', 'Transmissions routed to support@virtex.game', 'purple')">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODALS & OVERLAYS
+       ========================================================================= -->
+
+  <!-- 1. Playable Mini-Game Launcher Modal -->
+  <div class="modal-overlay" id="game-launcher-modal">
+    <div class="modal-container" style="max-width:850px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="launcher-game-title">⚡ LAUNCHING: CYBER-RUNNER 2099</h3>
+        <button class="modal-close-btn" onclick="window.VIRTEX_APP.closeGameLauncher()">✕</button>
+      </div>
+      <div class="modal-body" style="padding:20px; text-align:center;">
+        <div style="font-family:var(--font-tech); color:var(--neon-cyan); margin-bottom:10px; font-weight:700; font-size:1rem;">
+          CONTROLS: [W / UP ARROW] FLY UP | [S / DOWN ARROW] FLY DOWN | [SPACEBAR / TAP] FIRE LASER
+        </div>
+        <div style="width:100%; max-width:760px; margin:0 auto; border-radius:var(--radius-md); overflow:hidden; border:2px solid var(--neon-cyan); box-shadow:var(--neon-cyan-glow);">
+          <canvas id="minigame-canvas" style="display:block; width:100%; height:360px;"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="window.VIRTEX_APP.miniGame.start()">🔄 RETRY GAME</button>
+        <button class="btn btn-primary" onclick="window.VIRTEX_APP.closeGameLauncher()">CLOSE LAUNCHER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Command Palette (Ctrl+K) Modal -->
+  <div class="modal-overlay" id="palette-modal">
+    <div class="modal-container" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 class="modal-title">⚡ NEURAL COMMAND PALETTE</h3>
+        <button class="modal-close-btn" onclick="window.VIRTEX_APP.toggleCommandPalette()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="palette-search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="palette-search-input" placeholder="Type a game title, tournament, or action..." autocomplete="off" />
+        </div>
+        <div class="palette-results" id="palette-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Dynamic Custom Modal (Details, Registration, Store Buy) -->
+  <div class="modal-overlay" id="custom-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="custom-modal-title">MODAL</h3>
+        <button class="modal-close-btn" onclick="window.VIRTEX_APP.closeAllModals()">✕</button>
+      </div>
+      <div class="modal-body" id="custom-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="window.VIRTEX_APP.closeAllModals()">CANCEL</button>
+        <button class="btn btn-primary" id="custom-modal-confirm">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Login / Register Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-container" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">⚡ NEURAL AUTHENTICATION</h3>
+        <button class="modal-close-btn" onclick="window.VIRTEX_APP.closeAllModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="window.VIRTEX_APP.handleLoginSubmit(event)" style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <label style="font-family:var(--font-tech); font-weight:700; color:#fff; display:block; margin-bottom:6px;">PILOT CALLSIGN / EMAIL</label>
+            <input type="text" value="CYBER_GHOST_99" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:12px 16px; color:#fff; font-family:var(--font-body); font-size:1rem;" />
+          </div>
+          <div>
+            <label style="font-family:var(--font-tech); font-weight:700; color:#fff; display:block; margin-bottom:6px;">NEURAL ACCESS CIPHER / PASSWORD</label>
+            <input type="password" value="••••••••••••" required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:12px 16px; color:#fff; font-family:var(--font-body); font-size:1rem;" />
+          </div>
+          <button class="btn btn-glow-play" type="submit" style="margin-top:10px;">AUTHENTICATE PILOT</button>
+          <button class="btn btn-outline" type="button" onclick="window.VIRTEX_APP.handleLoginSubmit(event)">CONTINUE AS GUEST</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Profile Quick Modal -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal-container" style="max-width:620px;">
+      <div class="modal-header">
+        <h3 class="modal-title">👤 PILOT DOSSIER</h3>
+        <button class="modal-close-btn" onclick="window.VIRTEX_APP.closeAllModals()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; align-items:center; gap:20px; margin-bottom:24px;">
+          <div style="width:80px; height:80px; border-radius:50%; border:2px solid var(--neon-cyan); background:var(--neon-cyan-dim); display:flex; align-items:center; justify-content:center; font-size:2.8rem;">👻</div>
+          <div>
+            <h3 style="font-size:1.5rem; color:#fff;">CYBER_GHOST_99</h3>
+            <div style="font-family:var(--font-tech); color:var(--neon-cyan); font-weight:700;">Level 84 Cyber Lord • Clan [NEXUS-PRIME]</div>
+            <div style="font-family:var(--font-tech); color:#ffd700; font-size:1.1rem; margin-top:4px;" class="user-credits-val">🪙 4,850 $VTX</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; background:rgba(6, 10, 25, 0.8); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); text-align:center; margin-bottom:20px;">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">GLOBAL RANK</div>
+            <div style="font-family:var(--font-tech); font-size:1.3rem; font-weight:700; color:#ffd700;">#14</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">TOTAL WINS</div>
+            <div style="font-family:var(--font-tech); font-size:1.3rem; font-weight:700; color:var(--neon-cyan);">1,114</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">WIN RATE</div>
+            <div style="font-family:var(--font-tech); font-size:1.3rem; font-weight:700; color:var(--neon-green);">78.4%</div>
+          </div>
+        </div>
+
+        <button class="btn btn-glow-play" style="width:100%;" onclick="window.VIRTEX_APP.closeAllModals(); window.VIRTEX_APP.openGameLauncher('CyberStrike 2099')">
+          ⚡ QUICK LAUNCH MATCH
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/canvas-fx.js"></script>
+  <script src="js/game-launcher.js"></script>
+  <script src="js/live-stream.js"></script>
+  <script src="js/tournaments.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* ==========================================================================
+   VIRTEX - Responsive Styles
+   Breakpoints for Desktop, Laptops, Tablets, and Mobile Devices
+   ========================================================================== */
+
+/* Large Screens & Desktops */
+@media (max-width: 1200px) {
+  .hero-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .hero-stat-item:nth-child(2)::after {
+    display: none;
+  }
+
+  .live-stream-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .community-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tablets (1024px and down) */
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .mobile-toggle-btn {
+    display: flex;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .stats-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats-quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rewards-streak-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .podium-container {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .podium-card {
+    order: initial !important;
+  }
+}
+
+/* Mobile Devices (768px and down) */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-stats-row {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .hero-stat-item::after {
+    display: none !important;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tournaments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-dashboard-card {
+    padding: 24px 16px;
+  }
+
+  .profile-top-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-gamertag {
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .rewards-streak-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner-box {
+    padding: 40px 20px;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .modal-container {
+    margin: 10px;
+    max-height: 95vh;
+  }
+
+  .modal-body {
+    padding: 20px 16px;
+  }
+
+  .nav-user-details {
+    display: none;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .rewards-streak-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stats-quad {
+    grid-template-columns: 1fr;
+  }
+}
